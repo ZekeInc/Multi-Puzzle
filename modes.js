@@ -3,7 +3,11 @@
 (function () {
   'use strict';
 
-  const KEY = 'game-mode';
+  // Named for this app: other apps on the same site (zekeinc.github.io, e.g.
+  // Memory Games) share localStorage, and a shared 'game-mode' made each app
+  // forget the other's last game. OLD_KEY is read once, if it names one of ours.
+  const KEY = 'multi-puzzle-mode';
+  const OLD_KEY = 'game-mode';
   const MODES = ['sudoku', 'groups', 'sort', 'arrows'];
   const isActive = (mode) => document.body.dataset.mode === mode;
 
@@ -21,7 +25,10 @@
   }
 
   let saved = 'sudoku';
-  try { saved = localStorage.getItem(KEY) || 'sudoku'; } catch (e) { /* ignore */ }
+  try {
+    const old = localStorage.getItem(OLD_KEY);
+    saved = localStorage.getItem(KEY) || (MODES.includes(old) ? old : 'sudoku');
+  } catch (e) { /* ignore */ }
   setMode(saved, false);
 
   document.querySelectorAll('.tabs [data-mode]').forEach((tab) => {
@@ -160,7 +167,7 @@
   // The app's version, shown in the corner of the rules pop-ups: major.minor.
   // Major = one more for each new game; minor = one more for any other
   // release (4.9 is followed by 4.10). Keep CACHE in sw.js the same.
-  const VERSION = '4.2';
+  const VERSION = '4.3';
   document.querySelectorAll('.app-version').forEach((el) => { el.textContent = `v${VERSION}`; });
 
   window.GameMode = { isActive, formatTime, timer, popup, message, buzz, whenShown, VERSION };

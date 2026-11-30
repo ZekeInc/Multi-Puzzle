@@ -30,6 +30,10 @@ with `require()` for testing.
 - **Cache busting:** when changing any CSS/JS file, bump its `?v=` number in `index.html` and
   bump the version (see Versions), which also names `CACHE` in `sw.js`, so installed copies pick up the change. If you add a file, add it to
   the `FILES` list in `sw.js` too.
+- **Shared site:** the app lives at `zekeinc.github.io/Multi-Puzzle/`, the same site as Memory Games, so
+  the two share `localStorage` and cache storage. Name app-wide keys for this app (`multi-puzzle-mode`),
+  and the service worker only deletes caches starting with `CACHE_PREFIX` (`multi-puzzle-`). The theme key
+  (`theme`) is shared on purpose: switching the theme in one app switches both.
 - **Each game** keeps its own state and saved progress in `localStorage`
   (`sudoku-save-v1`, `groups-save-v1`, `sort-save-v1`, `arrows-save-v1`). Its timer comes from
   `GameMode.timer(mode, el, canRun, save)` (`start`, `pause`, `reset(ms)`, `ms()`, `show()`), which
@@ -63,7 +67,7 @@ with `require()` for testing.
 ## Versions
 
 - The app's version is `major.minor`, shown as e.g. `v4.0` in the top right of the rules pop-ups
-  (`.app-version`, filled from `VERSION` in `modes.js`). `CACHE` in `sw.js` is `multi-puzzle-v<version>`:
+  (`.app-version`, filled from `VERSION` in `modes.js`). `CACHE` in `sw.js` is `multi-puzzle-v<version>` (`CACHE_PREFIX` + `v<version>`):
   always change both together.
 - **Major** (N.0): one more whenever a new game is added (4.0 = Sudoku, Groups, Sort, Arrows).
 - **Minor** (4.N): one more for any other release, however small. After 4.9 comes 4.10, then 4.11.
