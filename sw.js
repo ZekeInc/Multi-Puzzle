@@ -3,7 +3,7 @@
 // CLAUDE.md): change both together for every release, so phones pick it up.
 // Every cache this app makes starts with CACHE_PREFIX (see 'activate').
 const CACHE_PREFIX = 'multi-puzzle-';
-const CACHE = `${CACHE_PREFIX}v4.3`;
+const CACHE = `${CACHE_PREFIX}v4.4`;
 const FILES = [
   './',
   'index.html',
