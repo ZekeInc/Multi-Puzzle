@@ -30,6 +30,8 @@ with `require()` for testing.
 - **Cache busting:** when changing any CSS/JS file, bump its `?v=` number in `index.html` and
   bump the version (see Versions), which also names `CACHE` in `sw.js`, so installed copies pick up the change. If you add a file, add it to
   the `FILES` list in `sw.js` too.
+- **Manifest `id`:** `/Multi-Puzzle/`, the app's folder. It must never change: browsers use it to recognise
+  the installed app (it equals the old default, `start_url`, so installs from before it was added still match).
 - **Shared site:** the app lives at `zekeinc.github.io/Multi-Puzzle/`, the same site as Memory Games, so
   the two share `localStorage` and cache storage. Name app-wide keys for this app (`multi-puzzle-mode`),
   and the service worker only deletes caches starting with `CACHE_PREFIX` (`multi-puzzle-`). The theme key
